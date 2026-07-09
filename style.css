@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap');
+:root{
+  --bg:#ede1d6; --page:#fdf9f4; --pink:#f3b6c8; --pink2:#f9d6e2; --yellow:#f9e6a8; --mint:#c9e8d6;
+  --pink-dark:#e08fa8; --deep:#c96b8a; --ink:#5a4048; --line:#eeddd7;
+}
+*{box-sizing:border-box;}
+body{margin:0; min-height:100vh; background:var(--bg); font-family:'Poppins',sans-serif;
+  display:flex; align-items:center; justify-content:center; padding:20px;}
+.book{width:100%; max-width:1000px; height:620px; position:relative; perspective:2600px;}
+.spread{
+  position:absolute; inset:0; display:flex; border-radius:8px; overflow:hidden;
+  box-shadow:0 25px 60px rgba(90,64,72,.3); background:var(--page);
+  transform-origin:left center; transform-style:preserve-3d;
+  transition:transform 1.2s cubic-bezier(.4,.1,.3,1), box-shadow 1.2s; backface-visibility:hidden;
+  animation-timing-function:ease-in-out;
+}
+.spread::before{content:""; position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0;
+  background:linear-gradient(90deg, rgba(0,0,0,.3), transparent 45%); transition:opacity 1.2s;}
+.spread.flipped{transform:rotateY(-178deg) translateZ(-20px); box-shadow:0 10px 20px rgba(90,64,72,.15);}
+.spread.flipped::before{opacity:1;}
+.spread.flipping{transform:rotateY(-90deg) translateZ(60px) scaleY(1.02);}
+.spread::after{content:""; position:absolute; inset:0; background:var(--page); transform:rotateY(180deg);
+  backface-visibility:hidden; border-radius:8px;}
+.leaf{position:relative; width:100%; height:100%; padding:28px 24px; overflow-y:auto;}
+.leaf.left{box-shadow:inset -10px 0 25px -20px rgba(0,0,0,.35);}
+.leaf.right{box-shadow:inset 10px 0 25px -20px rgba(0,0,0,.35);
+  background-image:linear-gradient(to bottom, transparent 39px, var(--line) 40px); background-size:100% 40px;}
+ 
+h2.title{font-family:'Caveat',cursive; font-weight:700; color:var(--deep); font-size:32px; margin:0 0 6px;}
+p{color:var(--ink); font-family:'Caveat',cursive; font-size:18px; line-height:1.6; margin:6px 0;}
+.hl{background:var(--pink2); padding:1px 4px; border-radius:3px;}
+.strike{text-decoration:line-through; text-decoration-color:var(--pink-dark);}
+.headrow{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding:0 2px;}
+.month{font-family:'Poppins'; font-size:12px; color:var(--deep); font-weight:600; letter-spacing:1px;}
+.diaryhead{font-family:'Caveat',cursive; font-weight:700; color:var(--deep); font-size:19px;}
+ 
+/* flower sticker (SVG) */
+.flower{position:absolute; width:34px; height:34px; z-index:3; filter:drop-shadow(0 2px 3px rgba(0,0,0,.15));}
+ 
+/* ID card */
+.card{background:linear-gradient(145deg,var(--pink),var(--pink-dark)); border-radius:16px; padding:16px; color:#fff; position:relative;
+  background-image:radial-gradient(circle at 8px 8px, rgba(255,255,255,.35) 2px, transparent 2.5px), linear-gradient(145deg,var(--pink),var(--pink-dark));
+  background-size:22px 22px, 100% 100%;}
+.card .photo{background:rgba(255,255,255,.3); height:130px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  font-family:'Poppins'; font-size:12px; border:2px dashed rgba(255,255,255,.7); color:#fff;}
+.clip{position:absolute; top:-16px; left:24px; width:22px; height:38px; z-index:3;}
+.clip svg{width:100%; height:100%; filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));}
+.card .field{margin-top:8px; font-family:'Poppins'; font-size:12px; border-bottom:1px dashed rgba(255,255,255,.65); padding-bottom:4px;}
+.card .field b{font-family:'Caveat',cursive; font-size:17px; font-weight:700;}
+.badge{position:absolute; bottom:-10px; right:14px; background:#fff; color:var(--deep); font-family:'Poppins'; font-size:9px; font-weight:700; padding:5px 9px; border-radius:20px; box-shadow:0 3px 6px rgba(0,0,0,.15);}
+ 
+/* sticky notes w/ photo slot instead of emoji */
+.stickies{display:flex; flex-wrap:wrap; gap:10px 8px; margin-top:10px;}
+.sticky{border-radius:2px; padding:9px; font-family:'Caveat',cursive; font-size:14px; color:var(--ink);
+  box-shadow:0 5px 10px rgba(0,0,0,.15); position:relative; width:112px; height:112px; aspect-ratio:1; display:flex; flex-direction:column;}
+.sticky.pink{background:var(--pink2);} .sticky.yellow{background:var(--yellow);} .sticky.mint{background:var(--mint);}
+.r1{transform:rotate(-5deg);} .r2{transform:rotate(4deg);} .r3{transform:rotate(-2deg);} .r4{transform:rotate(6deg);}
+.tape{position:absolute; width:30px; height:12px; background:rgba(255,255,255,.6); border:1px solid rgba(0,0,0,.05); top:-7px; left:50%; transform:translateX(-50%) rotate(-3deg);}
+.slot{background:rgba(255,255,255,.55); border:1px dashed rgba(90,64,72,.35); border-radius:3px; flex:1; display:flex; align-items:center; justify-content:center; font-family:'Poppins'; font-size:10px; color:#a98b93; margin-bottom:6px;}
+ 
+.week{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,1fr); gap:0; height:calc(100% - 40px);}
+.day{border:1px solid var(--line); padding:8px; position:relative;}
+.day .lbl{font-family:'Poppins'; font-size:9.5px; letter-spacing:1.3px; color:#b98a97; font-weight:600; margin-bottom:4px;}
+.arrow-item{font-family:'Poppins'; font-size:12px; color:var(--ink); margin:4px 0;}
+ 
+/* insta grid page */
+.insta-head{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+.insta-avatar{width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--pink),var(--pink-dark)); border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.insta-name{font-family:'Caveat',cursive; font-weight:700; color:var(--deep); font-size:20px;}
+.insta-stats{font-family:'Poppins'; font-size:10px; color:#a98b93;}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:4px;}
+.grid3 .cell{aspect-ratio:1; border-radius:3px; display:flex; align-items:center; justify-content:center;
+  font-family:'Poppins'; font-size:9px; color:#a98b93; border:1px dashed rgba(90,64,72,.25);}
+ 
+.pages{position:absolute; inset:0; border-radius:8px; overflow:hidden; box-shadow:0 25px 60px rgba(90,64,72,.3); perspective:2600px;}
+.leftbase{position:absolute; top:0; left:0; width:50%; height:100%; background:var(--page);}
+.pageflip{position:absolute; top:0; right:0; width:50%; height:100%; transform-style:preserve-3d; transform-origin:left center; transition:transform 1s ease-in-out;}
+.pageflip .front,.pageflip .back{position:absolute; inset:0; backface-visibility:hidden; background:var(--page);}
+.pageflip .back{transform:rotateY(180deg);}
+.pageflip.flipped{transform:rotateY(-180deg);}
+.nav{position:absolute; bottom:-46px; left:0; right:0; display:flex; justify-content:center; gap:12px; z-index:50;}
+.nav button{background:var(--pink-dark); color:#fff; border:none; padding:9px 20px; border-radius:20px; cursor:pointer; font-family:'Poppins'; font-size:13px; transition:.2s;}
+.nav button:hover{background:var(--deep);}
+.dots{position:absolute; top:-32px; right:0; display:flex; gap:6px; z-index:50;}
+.dots span{width:8px; height:8px; border-radius:50%; background:var(--line); cursor:pointer;}
+.dots span.on{background:var(--deep);}
+a{color:var(--deep); text-decoration:none; font-weight:600; font-family:'Poppins'; font-size:13px;}
